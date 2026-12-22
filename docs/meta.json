@@ -1,0 +1,18 @@
+{
+  "title": "secure photobooth",
+  "pages": [
+    "index",
+    "tour",
+    "---Features---",
+    "accounts",
+    "editor",
+    "gallery",
+    "shell",
+    "extras",
+    "---Project---",
+    "security",
+    "test-strategy",
+    "---Code---",
+    "...code"
+  ]
+}

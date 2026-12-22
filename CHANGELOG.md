@@ -1,0 +1,81 @@
+# Changelog
+
+## [1.0.0] - 2026-12-22
+
+- First public release as secure-photobooth: settings are `BOOTH_*`, the session cookie is `booth`, and the docs site lives at secure-photobooth.manuel.software
+
+## [0.1.1] - 2026-12-22
+
+- The sample photo is an invented person on a video call, drawn by `scripts/make-sample.py`, and the star sticker carries no text
+
+## [0.1.0] - 2026-12-19
+
+- Add the docs site: the docs pages become Fumadocs pages (`docs/*.mdx`), built by `make docs`, checked by Playwright in `web/` (pages, links, link previews, phone layout) and deployed by the Pages workflow
+- Run the app's Playwright job on ubuntu-24.04: `ubuntu-latest` moved to 26.04, where Playwright has no Chromium
+
+## [0.0.14] - 2026-10-29
+
+- Update the README regarding module notes, the PHP mapping, and the end-to-end tests
+
+## [0.0.13] - 2026-10-29
+
+- Save GIF snaps the live camera only, and a sample or an upload is refused
+
+## [0.0.12] - 2026-10-29
+
+- A GIF save shows one notice, a scrolled gallery past its last page still gets cards, and `make e2e` runs next to `make up`
+
+## [0.0.11] - 2026-10-28
+
+- Each non-obvious branch in the server and page scripts has a one-line comment
+
+## [0.0.10] - 2026-10-24
+
+- Likes, comments, and deletes stay on the page, the gallery scrolls, pictures can be shared, and three snaps save one GIF
+- A comment removes the empty line, share links open a new window, and GIF snaps are 1s apart
+
+## [0.0.9] - 2026-10-24
+
+- Every page has a header, a main, and a footer, comments stay text, and `make up` starts the app and Mailpit
+
+## [0.0.8] - 2026-10-24
+
+- The gallery shows five pictures a page, and a member can like once and comment, with mail when the author wants it
+- A gallery page past the last one redirects to the last page
+
+## [0.0.7] - 2026-10-24
+
+- A member can save a server PNG with zero or more frames, upload a base image, and delete their own picture
+
+## [0.0.6] - 2026-10-24
+
+- A member can sign up, confirm, log in, reset a password, edit the profile, and log out
+- A reset password is accepted only on the mailed link, and logout ends the session
+- Signup and reset redirect after success, and login says why it failed
+- A failed login redirects, so refresh does not send the password again
+- An empty reset does not claim a mail was sent
+- `make up` starts the app and Mailpit
+- Build type-checks with basedpyright
+
+## [0.0.5] - 2026-10-23
+
+- Added the failing unit suite and the Playwright page objects
+- Pinned the named runtime to Python 3.15.0
+
+## [0.0.4] - 2026-10-23
+
+- Added the product spec, the design index, and the test strategy
+- Changed the e2e job to Node 24 and linked each tool's documentation
+
+## [0.0.3] - 2026-10-23
+
+- Wired lint, unit test, build, and e2e to ruff, unittest, compileall, and Playwright
+
+## [0.0.2] - 2026-10-23
+
+- Added the check, build, and deploy pipeline
+- Added the accepted architecture decisions
+
+## [0.0.1] - 2026-10-23
+
+- Added the repo skeleton and the check commands

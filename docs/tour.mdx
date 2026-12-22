@@ -1,0 +1,35 @@
+---
+title: "Tour"
+description: "Short clips and screenshots of the photo booth: signup with mail confirmation, the sticker editor, and the gallery with likes and comments."
+---
+
+The live app needs a Python server, a database and a mail server, so it is not hosted yet. These clips are recorded from the real app by `make media`, the same Playwright setup as the end-to-end tests, on a phone-sized screen.
+
+## Sign up, confirm by mail, log in
+
+<video src="/assets/media/signup.mp4" poster="/assets/media/signup.jpg" controls muted playsInline loop width="390" />
+
+The account stays locked until the link in the confirmation mail is opened. [Accounts](/accounts/) covers each step and [Security](/security/) the tokens behind them.
+
+## Compose a picture
+
+<video src="/assets/media/editor.mp4" poster="/assets/media/editor.jpg" controls muted playsInline loop width="390" />
+
+The browser sends the photo and the sticker names. The server composes the PNG with Pillow, so a page script can never submit a finished image. See [Editor](/editor/).
+
+![The editor on a wide screen, with the sample photo and the star sticker selected](/assets/media/editor.png)
+
+## Like and comment
+
+<video src="/assets/media/gallery.mp4" poster="/assets/media/gallery.jpg" controls muted playsInline loop width="390" />
+
+A comment sends a mail to the picture's author unless they turned it off. See [Gallery](/gallery/).
+
+![The gallery with one picture, a like and a comment](/assets/media/gallery.png)
+
+## Run it yourself
+
+```bash
+cp .env.example .env   # fill BOOTH_SECRET
+make up                # the app on :8080, Mailpit on :8025
+```

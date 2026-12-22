@@ -1,0 +1,13 @@
+[
+  {
+    "out": "../docs/assets/og.jpg",
+    "path": "secure-photobooth",
+    "title": [
+      "A photo booth,",
+      "secure by hand."
+    ],
+    "meta": "python \u00b7 csrf \u00b7 pbkdf2 \u00b7 pillow",
+    "image": "../docs/assets/compose.png",
+    "position": "center"
+  }
+]

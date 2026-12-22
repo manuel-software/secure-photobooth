@@ -1,0 +1,31 @@
+---
+title: "26 Extras CSS"
+description: "Photo booth code walkthrough. This walks through the extra rules at the end of public/app.css."
+---
+This walks through the extra rules at the end of [public/app.css](https://github.com/manuel-software/secure-photobooth/blob/main/public/app.css). The card grid is in [21-gallery-css.md](/code/21-gallery-css/), the stage box is in [16-editor-css.md](/code/16-editor-css/), and why the stickers sit in that box is in [23-preview.md](/code/23-preview/).
+
+## The stickers
+
+```css
+.stage .overlay {
+  z-index: 1;
+  object-fit: fill;
+}
+```
+
+`.stage video` and `.stage img` are already `position: absolute` and fill the stage, and with no `z-index` they paint in file order. This rule gives both sticker images `z-index: 1`, which lifts them above the camera and the still. `object-fit: fill` stretches each sticker to the stage, because the photo rule's `cover` would crop it.
+
+## The share row
+
+```css
+.share {
+  display: flex;
+  font-size: 14px;
+}
+
+.share a {
+  margin-right: 12px;
+}
+```
+
+Share on X and Share on Facebook sit in one row, spaced by `margin-right` on each link rather than `gap`, because Firefox 41 does not have flexbox `gap`. The links themselves are in [25-share.md](/code/25-share/).

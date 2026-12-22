@@ -1,0 +1,38 @@
+---
+title: A photo booth, secure by hand
+description: "A photo booth web app in standard-library Python: webcam or upload, stickers composed on the server with Pillow, and a gallery with likes, comments and mail notifications."
+---
+
+<Hero
+  label="secure photobooth"
+  title={<>A photo booth,<br />secure by hand.</>}
+  lead="A personal learning project about web security from scratch: take a photo with the webcam or upload one, pick a frame, and the server composes the PNG with Pillow. Members sign up by mail, and the gallery has likes and comments. The server is the Python standard library (wsgiref, sqlite3, smtplib, hashlib) plus Pillow."
+  image="assets/compose.png"
+  imageAlt="A photo with a frame composed on top, as the server writes it"
+  github="https://github.com/manuel-software/secure-photobooth"
+/>
+
+<Spec items={[["server", "Python 3.15 wsgiref, sqlite3, Pillow"], ["mail", "smtplib, Mailpit in compose"], ["tests", "unittest and Playwright end to end"], ["run", "make up: the app and Mailpit"]]} />
+
+## Pages
+
+| Page | What it covers |
+| --- | --- |
+| [Tour](/tour/) | clips and screenshots of the app, recorded from the real thing |
+| [Accounts](/accounts/) | signup, mail confirmation, login, password reset and the profile |
+| [Editor](/editor/) | webcam or upload, frames, and the composite saved on the server |
+| [Gallery](/gallery/) | every picture, paged, with likes, comments and mail notifications |
+| [Shell](/shell/) | the header, footer and layout shared by every page |
+| [Extras](/extras/) | the extras past the required features |
+| [Security](/security/) | the proof each route checks: session cookie, CSRF token, confirm and reset tokens |
+| [Test strategy](/test-strategy/) | what the unit and end-to-end tests cover |
+| [Code walkthrough](/code/01-main/) | the modules, line by line, in reading order |
+
+## Quick start
+
+```bash
+git clone https://github.com/manuel-software/secure-photobooth.git && cd secure-photobooth
+make up      # the app and Mailpit in docker compose
+make test    # unit tests (uv, Python 3.15)
+make e2e     # Playwright through signup, editor and gallery
+```

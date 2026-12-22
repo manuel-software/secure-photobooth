@@ -1,0 +1,37 @@
+# One app container and Mailpit. Mailpit is the mailbox, not a library the app imports.
+# https://docs.docker.com/compose/intro/compose-application-model/
+# https://docs.docker.com/compose/environment-variables/variable-interpolation/
+
+services:
+  app:
+    build: .
+    ports:
+      # Host 8080 to the process inside the container. The Dockerfile EXPOSE matches this.
+      - "8080:8080"
+    environment:
+      # Compose reads .env in this directory. No fallback: a secret written here would be in git.
+      # https://docs.docker.com/compose/environment-variables/variable-interpolation/
+      BOOTH_SECRET: ${BOOTH_SECRET:?set BOOTH_SECRET in .env}
+      BOOTH_BASE_URL: ${BOOTH_BASE_URL:-http://localhost:8080}
+      BOOTH_SMTP_HOST: mailpit
+      # 1025 is Mailpit's SMTP port. The app sends mail there. 8025 is only the web inbox.
+      BOOTH_SMTP_PORT: "1025"
+      BOOTH_BIND: 0.0.0.0
+      BOOTH_PORT: "8080"
+      DATABASE_PATH: /data/booth.sqlite3
+    volumes:
+      # A named volume. Docker stores it, so there is no booth-data folder in the repo.
+      # `docker volume ls` shows it. `make fclean` deletes it.
+      # https://docs.docker.com/engine/storage/volumes/
+      - booth-data:/data
+    depends_on:
+      - mailpit
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+volumes:
+  booth-data:
