@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.1] - 2026-12-23
+
+- CI: the live Playwright job tests the https address and checks its certificate, instead of the deploy's page_url, which is http:// until GitHub issues a certificate
+
 ## [1.0.0] - 2026-12-22
 
 - First public release as secure-photobooth: settings are `BOOTH_*`, the session cookie is `booth`, and the docs site lives at secure-photobooth.manuel.software
