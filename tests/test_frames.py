@@ -3,8 +3,8 @@ import unittest
 
 from PIL import Image
 
-from app.frames import FRAMES
-from app.server import STATIC, _frame_bytes
+from app.frames import FRAMES, frame_bytes
+from app.server import STATIC
 
 FOLDER = os.path.join(os.path.dirname(__file__), "..", "public", "frames")
 
@@ -17,7 +17,7 @@ class FramesTest(unittest.TestCase):
             self.assertIn(f"/frames/{key}.png", STATIC)
 
     def test_only_listed_stickers_are_read(self) -> None:
-        self.assertEqual(len(_frame_bytes(["a", "f", "../base", "z", "a/../b"])), 2)
+        self.assertEqual(len(frame_bytes(["a", "f", "../base", "z", "a/../b"])), 2)
 
 
 if __name__ == "__main__":

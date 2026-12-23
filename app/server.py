@@ -61,7 +61,7 @@ from app.boundary import (
     user_from_row,
 )
 from app.compose import composite, open_base, save_gif
-from app.frames import FRAME_KEYS, FRAMES
+from app.frames import FRAMES, frame_bytes
 from app.mail import comment as comment_mail
 from app.mail import confirmation, reset
 from app.pages import (
@@ -691,26 +691,10 @@ def _save_picture(
     except ValueError:
         return "notimage"
 
-    png = composite(raw, _frame_bytes(frames))
+    png = composite(raw, frame_bytes(frames))
     insert_picture(conn, user["id"], png, time.time())
 
     return ""
-
-
-def _frame_bytes(frames: list[str]) -> list[bytes]:
-    chosen: list[bytes] = []
-    folder = os.path.join(os.path.dirname(__file__), "..", "public", "frames")
-
-    for name in frames:
-        if name not in FRAME_KEYS:
-            continue
-
-        # "rb" reads bytes. "r" would decode text and break the PNG.
-        # https://docs.python.org/3/library/functions.html#open
-        with open(os.path.join(folder, name + ".png"), "rb") as handle:
-            chosen.append(handle.read())
-
-    return chosen
 
 
 def _store_gif(
@@ -723,7 +707,7 @@ def _store_gif(
         return "gifcamera"
 
     snaps: list[bytes] = []
-    overlay = _frame_bytes(frames)
+    overlay = frame_bytes(frames)
 
     for key in ("snap0", "snap1", "snap2"):
         payload = form[key]
