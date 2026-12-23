@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0] - 2026-12-23
+
+- Six stickers instead of two (neon, confetti, film strip, instant photo), drawn by `scripts/draw_frames.py` and listed once in `app/frames.py`
+- `scripts/photos.py`: real photos become the sample photo and a fake webcam feed for `make media`, with all metadata dropped
+- `make media` records a landscape clip of the live camera, stickers and a GIF
+- Wide screens keep the photo, stickers and buttons in view together
+
 ## [1.0.1] - 2026-12-23
 
 - CI: the live Playwright job tests the https address and checks its certificate, instead of the deploy's page_url, which is http:// until GitHub issues a certificate

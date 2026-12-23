@@ -19,9 +19,9 @@ Walkthrough for the editor, where a member captures or uploads a photo, adds sti
 
 ## 2. Stickers
 
-The brief calls them superposable images and asks for a selectable list of images with an alpha channel, and this app calls them stickers. The brief names no count or picture, so two are enough for "a list".
+The brief calls them superposable images and asks for a selectable list of images with an alpha channel, and this app calls them stickers. The brief names no count or picture. The first version had two; there are six now: neon, confetti, border, star, film strip and an instant-photo border.
 
-The stickers are PNG files in the repo, [public/frames/a.png](https://github.com/manuel-software/secure-photobooth/blob/main/public/frames/a.png) and [public/frames/b.png](https://github.com/manuel-software/secure-photobooth/blob/main/public/frames/b.png). The browser shows them as checkboxes and posts only their names. The server reads those files, blends them onto the base with Pillow in [app/compose.py](https://github.com/manuel-software/secure-photobooth/blob/main/app/compose.py), and stores the result as PNG bytes in the `pictures` table, so no picture is written to disk. `/pictures/<id>` serves those bytes.
+The stickers are 640x480 transparent PNG files in [public/frames/](https://github.com/manuel-software/secure-photobooth/tree/main/public/frames), listed once in [app/frames.py](https://github.com/manuel-software/secure-photobooth/blob/main/app/frames.py). The four newer ones are drawn with Pillow by [scripts/draw_frames.py](https://github.com/manuel-software/secure-photobooth/blob/main/scripts/draw_frames.py), so the repo owns the artwork. The browser shows them as checkboxes and posts only their names, and the server reads only the names on that list. The server reads those files, blends them onto the base with Pillow in [app/compose.py](https://github.com/manuel-software/secure-photobooth/blob/main/app/compose.py), and stores the result as PNG bytes in the `pictures` table, so no picture is written to disk. `/pictures/<id>` serves those bytes.
 
 ## 3. Capture and a zero-sticker save
 

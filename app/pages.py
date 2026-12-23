@@ -8,6 +8,7 @@ from html import (
 )
 
 from app.boundary import GalleryCard, SessionUser, Thumb, User, session_user
+from app.frames import FRAMES
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "public")
 
@@ -175,9 +176,21 @@ def editor_page(
     if thumbs:
         thumbs_html = '<div class="thumbs">' + "".join(thumbs) + "</div>"
 
+    overlays = "".join(
+        f'<img class="overlay" id="overlay-{key}" src="/frames/{key}.png" alt="" hidden>' for key, _ in FRAMES
+    )
+    picks = "".join(
+        f'<label data-testid="editor-frame-{key}" class="frame-pick">'
+        f'<input type="checkbox" name="frames" value="{key}" onchange="updateButtons(); markFrames()">'
+        f'<img src="/frames/{key}.png" alt="">{escape(label)}</label>'
+        for key, label in FRAMES
+    )
+
     main = _fill(
         _read("editor.html"),
         {
+            "overlays": overlays,
+            "frame_picks": picks,
             "csrf": escape(user["csrf"]),
             "message": message_html,
             "thumbs": thumbs_html,

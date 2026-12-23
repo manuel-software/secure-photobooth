@@ -3,7 +3,7 @@ title: "Tour"
 description: "Short clips and screenshots of the photo booth: signup with mail confirmation, the sticker editor, and the gallery with likes and comments."
 ---
 
-The live app needs a Python server, a database and a mail server, so it is not hosted yet. These clips are recorded from the real app by `make media`, the same Playwright setup as the end-to-end tests, on a phone-sized screen.
+The live app needs a Python server, a database and a mail server, so it is not hosted yet. These clips are recorded from the real app by `make media`, the same Playwright setup as the end-to-end tests, on a phone-sized screen. For the camera, `scripts/photos.py` turns a few real photos into a fake webcam feed, after cropping them and rebuilding them from their pixels so no location or camera metadata is kept.
 
 ## Sign up, confirm by mail, log in
 

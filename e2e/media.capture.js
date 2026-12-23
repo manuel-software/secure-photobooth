@@ -10,6 +10,8 @@ const { testId } = require('./selectors');
 const OUT = path.join(__dirname, '..', 'docs', 'assets', 'media');
 const RAW = path.join(__dirname, 'test-results', 'media');
 const PHONE = { width: 390, height: 844 };
+// Landscape, the shape of the reel on manuel.software.
+const WIDE = { width: 1280, height: 792 };
 
 test.describe.configure({ mode: 'serial' });
 
@@ -23,7 +25,11 @@ async function clip(browser, name, viewport, body) {
     recordVideo: { dir: path.join(RAW, name), size: viewport },
   });
   const page = await context.newPage();
-  await body(page);
+  const opened = Date.now();
+  // body may return the moment the interesting part starts; `make media`
+  // trims the clip to it (for example, after signing in).
+  const start = await body(page);
+  if (start) fs.writeFileSync(path.join(OUT, name + '.start'), ((start - opened) / 1000).toFixed(2));
   await page.waitForTimeout(800);
   const video = page.video();
   await context.close();
@@ -91,6 +97,27 @@ test('the gallery: like and comment', async ({ browser }) => {
     await page.locator(testId('gallery-comment-submit')).first().click();
     await expect(page.locator(testId('gallery-comment')).filter({ hasText: 'Nice star!' })).toHaveCount(1);
     await pause(page, 1500);
+  });
+});
+
+test('the live camera: stickers and a GIF of three snaps', async ({ browser }) => {
+  await clip(browser, 'booth', WIDE, async (page) => {
+    await signIn(page);
+    await page.goto('/editor');
+    await expect(page.locator('#camera')).toBeVisible();
+    const start = Date.now();
+    await pause(page, 900);
+    await page.locator(testId('editor-frame-d')).click();
+    await pause(page, 1100);
+    await page.locator(testId('editor-frame-d')).click();
+    await page.locator(testId('editor-frame-e')).click();
+    await pause(page, 1100);
+    await page.locator(testId('gif-save')).click();
+    await expect(page.locator(testId('editor-notice'))).toBeVisible({ timeout: 10000 });
+    // The gallery shows the new GIF first, playing.
+    await page.goto('/');
+    await pause(page, 2800);
+    return start;
   });
 });
 
