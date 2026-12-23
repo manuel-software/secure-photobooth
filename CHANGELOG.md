@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.1] - 2026-12-23
+
+- Docs site and link preview images read colours, fonts and radius from `@manuel-software/tokens` instead of copied values
+
 ## [1.1.0] - 2026-12-23
 
 - Six stickers instead of two (neon, confetti, film strip, instant photo), drawn by `scripts/draw_frames.py` and listed once in `app/frames.py`
