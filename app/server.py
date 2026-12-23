@@ -61,6 +61,7 @@ from app.boundary import (
     user_from_row,
 )
 from app.compose import composite, open_base, save_gif
+from app.frames import FRAME_KEYS, FRAMES
 from app.mail import comment as comment_mail
 from app.mail import confirmation, reset
 from app.pages import (
@@ -106,8 +107,7 @@ STATIC = {
     "/app.css": "app.css",
     "/shell.html": "shell.html",
     "/base.png": "base.png",
-    "/frames/a.png": "frames/a.png",
-    "/frames/b.png": "frames/b.png",
+    **{f"/frames/{key}.png": f"frames/{key}.png" for key, _ in FRAMES},
 }
 
 
@@ -702,7 +702,7 @@ def _frame_bytes(frames: list[str]) -> list[bytes]:
     folder = os.path.join(os.path.dirname(__file__), "..", "public", "frames")
 
     for name in frames:
-        if name not in ("a", "b"):
+        if name not in FRAME_KEYS:
             continue
 
         # "rb" reads bytes. "r" would decode text and break the PNG.

@@ -65,10 +65,15 @@ e2e:
 
 # Records the docs clips and screenshots (docs/assets/media/) from the real app,
 # with the same server and browser as `make e2e`. Needs ffmpeg for the MP4s.
+# With photos in e2e/fixtures/photos/ (`python3 scripts/photos.py add PHOTO...`)
+# the fake camera plays them; a clip that saved a .start file is trimmed to it.
 media:
+	mkdir -p e2e/.camera
+	if ls e2e/fixtures/photos/*.jpg >/dev/null 2>&1; then python3 scripts/photos.py camera e2e/.camera/camera.y4m; fi
 	cd e2e && npm ci && npx playwright test -c media.config.js
-	cd docs/assets/media && for f in signup editor gallery; do \
-		ffmpeg -loglevel error -y -i $$f.webm -c:v libx264 -pix_fmt yuv420p -crf 28 -movflags +faststart -an $$f.mp4 && rm $$f.webm && \
+	cd docs/assets/media && for f in signup editor gallery booth; do \
+		[ -f $$f.webm ] || continue; ss=$$(cat $$f.start 2>/dev/null || echo 0); \
+		ffmpeg -loglevel error -y -ss $$ss -i $$f.webm -c:v libx264 -pix_fmt yuv420p -crf 28 -movflags +faststart -an $$f.mp4 && rm $$f.webm && \
 		ffmpeg -loglevel error -y -sseof -0.5 -i $$f.mp4 -frames:v 1 -q:v 4 $$f.jpg; done
 
 # The docs site (Fumadocs, docs/*.mdx) in site/, and its Playwright suite.

@@ -10,8 +10,7 @@
       -->
       <video id="camera" autoplay playsinline muted hidden></video>
       <img id="preview" data-testid="editor-preview" alt="" hidden>
-      <img class="overlay" id="overlay-a" src="/frames/a.png" alt="" hidden>
-      <img class="overlay" id="overlay-b" src="/frames/b.png" alt="" hidden>
+      {{overlays}}
       <p id="stage-empty" class="stage-empty">Allow the camera, upload a PNG, or use the sample photo.</p>
     </div>
     <!-- Hidden drawing board. One camera frame is copied here, then exported. The visitor sees the img, not this. -->
@@ -26,8 +25,7 @@
       <input type="hidden" id="snap2" name="snap2" value="">
       <fieldset class="frames">
         <legend>Stickers</legend>
-        <label data-testid="editor-frame-a" class="frame-pick"><input type="checkbox" name="frames" value="a" onchange="updateButtons(); markFrames()"><img src="/frames/a.png" alt="">Border</label>
-        <label data-testid="editor-frame-b" class="frame-pick"><input type="checkbox" name="frames" value="b" onchange="updateButtons(); markFrames()"><img src="/frames/b.png" alt="">Star sticker</label>
+        {{frame_picks}}
       </fieldset>
       <div class="actions">
         <button data-testid="editor-capture" id="capture" type="button" onclick="captureOrRetake()" disabled>Capture</button>

@@ -17,3 +17,5 @@ website/content/
 website/public/assets/
 web/test-results/
 web/playwright-report/
+e2e/.camera/
+docs/assets/media/*.start
