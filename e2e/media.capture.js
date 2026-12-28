@@ -1,6 +1,7 @@
 // Records the docs media: phone clips of signup, the editor and the gallery,
 // plus desktop screenshots. Not part of `make e2e`; run it with `make media`.
 const fs = require('fs');
+const { execFileSync } = require('child_process');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 
@@ -100,7 +101,13 @@ test('the gallery: like and comment', async ({ browser }) => {
   });
 });
 
+// Pictures taken with the app, so the editor's "Your pictures" and the gallery
+// are full when the clip starts.
+const BOOTH = path.join(__dirname, '..', 'docs', 'assets', 'booth');
+const SEED = ['border.gif', 'polaroid.png', 'confetti.gif', 'neon.png'].map((f) => path.join(BOOTH, f));
+
 test('the live camera: stickers and a GIF of three snaps', async ({ browser }) => {
+  execFileSync('python3', [path.join(__dirname, '..', 'scripts', 'seed_gallery.py'), 'sam', ...SEED], { stdio: 'inherit' });
   await clip(browser, 'booth', WIDE, async (page) => {
     await signIn(page);
     await page.goto('/editor');
