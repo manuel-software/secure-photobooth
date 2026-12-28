@@ -15,7 +15,11 @@ export default defineConfig({
   use: {
     baseURL: live ?? `http://localhost:8000${base}/`,
     trace: "off",
-    launchOptions: process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {},
+    // A fake camera for the demo tests: Chromium shows a test pattern and allows it without asking.
+    launchOptions: {
+      args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"],
+      ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}),
+    },
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },

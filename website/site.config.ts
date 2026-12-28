@@ -11,7 +11,7 @@ export const site = {
   basePath: process.env.DOCS_BASE_PATH ?? "",
   // the browser demo lives at <basePath>/demo/ (web/dist copied in by scripts/sync.mjs);
   // or { text, url } when the demo is hosted elsewhere; false for none
-  demo: false as boolean | { text: string; url: string },
+  demo: true as boolean | { text: string; url: string },
   portfolio: "https://manuel.software/projects/secure-photobooth",
   // public URL of the site (for absolute link-preview URLs); no trailing slash
   url: process.env.SITE_URL ?? "https://secure-photobooth.manuel.software",
