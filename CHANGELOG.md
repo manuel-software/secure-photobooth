@@ -4,6 +4,10 @@
 
 - Docs site and link preview images read colours, fonts and radius from `@manuel-software/tokens` instead of copied values
 
+## [1.1.1] - 2026-12-28
+
+- Signup states the username and password rules under each field before you submit. After a failed try, the wrong field is marked and a line says which fields to fix and that the password has to be typed again
+
 ## [1.1.0] - 2026-12-23
 
 - Six stickers instead of two (neon, confetti, film strip, instant photo), drawn by `scripts/draw_frames.py` and listed once in `app/frames.py`

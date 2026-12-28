@@ -36,24 +36,45 @@ def signup_page(
     email: str = "",
     error: str | list[str] = "",
     notice: str = "",
+    codes: list[str] | None = None,
 ) -> str:
-    """The signup form. A notice replaces the error, and the visitor stays logged out."""
+    """The signup form. A notice replaces the error, and the visitor stays logged out.
+
+    codes are the reasons the last try failed. Each marks its field, and the
+    message says which fields to fix and that the password has to be typed again,
+    because the server never sends a password back into the page.
+    """
+    failed = set(codes or [])
+    fields = {
+        "username": bool(failed & {"baduser", "taken"}),
+        "email": bool(failed & {"bademail", "taken"}),
+        "password": bool(failed & {"short", "long", "letter", "digit"}),
+    }
     error_html = ""
 
     if error:
         error_html = problem(error, "signup-error")
+        wrong = [name for name, bad in fields.items() if bad]
+
+        if wrong:
+            summary = "Check the " + " and ".join(wrong) + (" field." if len(wrong) == 1 else " fields.")
+            summary += " Type the password again: it is never sent back to the page."
+            error_html = f'<p class="error-summary" data-testid="signup-summary">{escape(summary)}</p>' + error_html
 
     if notice:
         error_html = f'<p class="notice">{escape(notice)}</p>' + error_html
 
-    main = _fill(
-        _read("signup.html"),
-        {
-            "username": escape(username),
-            "email": escape(email),
-            "message": error_html,
-        },
-    )
+    values = {
+        "username": escape(username),
+        "email": escape(email),
+        "message": error_html,
+    }
+
+    for name, bad in fields.items():
+        values[name + "_invalid"] = ' aria-invalid="true"' if bad else ""
+        values[name + "_hint_class"] = "hint invalid" if bad else "hint"
+
+    main = _fill(_read("signup.html"), values)
 
     return render(main, "", path="/signup")
 

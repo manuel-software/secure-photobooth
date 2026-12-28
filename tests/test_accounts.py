@@ -121,6 +121,28 @@ class AccountsTest(unittest.TestCase):
         self.assertNotIn("one letter", body)
         self.assertNotIn("at least 8 characters", body)
 
+    def test_a_dot_in_the_username_marks_that_field_and_asks_for_the_password_again(self) -> None:
+        _, headers, _ = self._post("/signup", {
+            "username": "manuel.software",
+            "email": "m@example.com",
+            "password": "password_1",
+        })
+        _, _, body = self._call("GET", headers["Location"])
+
+        self.assertIn("Check the username field.", body)
+        self.assertIn("Type the password again", body)
+        self.assertIn('name="username" value="manuel.software" autocomplete="username" aria-describedby="username-hint" aria-invalid="true"', body)
+        self.assertIn('class="hint invalid" id="username-hint"', body)
+        self.assertIn('class="hint" id="password-hint"', body)
+
+    def test_the_signup_form_states_the_rules_before_a_try(self) -> None:
+        _, _, body = self._call("GET", "/signup")
+
+        self.assertIn("letters, numbers and _ only", body)
+        self.assertIn("8 or more characters", body)
+        self.assertNotIn("aria-invalid", body)
+        self.assertNotIn("signup-summary", body)
+
     def test_reset_request_leaves_the_current_password(self) -> None:
         self._post("/reset", {"action": "request", "email": "ada@example.com"})
         _, headers, _ = self._post("/login", {"username": "ada", "password": "Password1"})

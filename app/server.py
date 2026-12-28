@@ -229,7 +229,7 @@ def _signup(conn: sqlite3.Connection, method: str, form: SignupForm, query: Sign
     if method != "POST":
         text = _notice(notice) if notice == "sent" else ""
 
-        return _html(signup_page(username, email, _phrases(notice), text))
+        return _html(signup_page(username, email, _phrases(notice), text, notice.split(",") if notice else []))
 
     codes = _signup_codes(conn, username, email, password)
 
