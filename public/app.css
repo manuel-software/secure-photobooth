@@ -1,0 +1,632 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 16px/1.5 "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font: 16px/1.5 var(--ms-font-sans);
+  color: #0a0a0b;
+  color: var(--foreground);
+  background: #f4f4f1;
+  background: var(--background);
+}
+
+header {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  padding: 12px 16px;
+  background: #ffffff;
+  background: var(--popover);
+  border-bottom: 1px solid #dcdcd6;
+  border-bottom: 1px solid var(--border);
+}
+
+header nav {
+  display: flex;
+  flex: 1 0 auto;
+  margin-right: auto;
+}
+
+header nav a {
+  margin-right: 16px;
+  color: #0a0a0b;
+  color: var(--foreground);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+header nav a:hover {
+  color: #1d3fd8;
+  color: var(--accent-text);
+}
+
+header p {
+  flex: 0 1 8rem;
+  min-width: 0;
+  max-width: 8rem;
+  margin: 0 12px;
+  overflow: hidden;
+  color: #55555e;
+  color: var(--muted-foreground);
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+header p:empty {
+  display: none;
+}
+
+header form {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+footer {
+  padding: 16px;
+  color: #696970;
+  color: var(--faint);
+  font-size: 14px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.account {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.lead {
+  margin: 0 0 16px;
+  color: #55555e;
+  color: var(--muted-foreground);
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 420px;
+  padding: 16px;
+  background: #ffffff;
+  background: var(--popover);
+  border: 1px solid #dcdcd6;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  border-radius: var(--radius);
+}
+
+form > * {
+  margin-bottom: 12px;
+}
+
+form > *:last-child {
+  margin-bottom: 0;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+}
+
+label input {
+  margin-top: 4px;
+}
+
+label.check {
+  flex-direction: row;
+  align-items: center;
+  font-weight: 400;
+}
+
+label.check input {
+  margin: 0 8px 0 0;
+}
+
+input:not([type]), input[type="text"], input[type="email"], input[type="password"] {
+  padding: 8px 10px;
+  border: 1px solid #8c8c93;
+  border: 1px solid var(--input);
+  border-radius: 6px;
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+button {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border: 1px solid #1d3fd8;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  border-radius: var(--radius);
+  background: #1d3fd8;
+  background: var(--accent);
+  color: #f4f4f1;
+  color: var(--accent-foreground);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: #0a0a0b;
+  border-color: var(--primary);
+  background: #0a0a0b;
+  background: var(--primary);
+}
+
+button.secondary, header button {
+  border-color: #8c8c93;
+  border-color: var(--input);
+  background: #ffffff;
+  background: var(--popover);
+  color: #0a0a0b;
+  color: var(--foreground);
+}
+
+button.secondary:hover, header button:hover {
+  border-color: #0a0a0b;
+  border-color: var(--foreground);
+}
+
+img, input, button {
+  max-width: 100%;
+}
+
+.notice {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border-radius: var(--radius);
+  background: #e2e6f6;
+  background: var(--info-soft);
+}
+
+[data-testid$="-error"] {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border-radius: var(--radius);
+  background: #f6e3e0;
+  background: var(--destructive-soft);
+  color: #b42318;
+  color: var(--destructive);
+}
+
+[data-testid="server-log"]:empty {
+  display: none;
+}
+
+.editor-side {
+  margin-top: 24px;
+}
+
+.editor form {
+  max-width: none;
+}
+
+.editor-main > p {
+  margin: 12px 0 0;
+}
+
+.stage {
+  position: relative;
+  height: 0;
+  margin-bottom: 12px;
+  padding-top: 75%;
+  overflow: hidden;
+  border-radius: 6px;
+  border-radius: var(--radius);
+  background: #24292f;
+}
+
+.stage video, .stage img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stage-empty {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 16px;
+  color: #d0d7de;
+  text-align: center;
+  transform: translateY(-50%);
+}
+
+.frames {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  padding: 12px 12px 4px;
+  border: 1px solid #dcdcd6;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  border-radius: var(--radius);
+}
+
+/* Two columns: every pick has the same width, so the
+   thumbnails and names line up in columns whatever the length of the name. */
+.frame-pick {
+  flex-direction: row;
+  align-items: center;
+  box-sizing: border-box;
+  width: 50%;
+  margin: 0 0 8px;
+  padding-right: 8px;
+  font-weight: 400;
+}
+
+
+.frame-pick input, .frame-pick img {
+  margin: 0 8px 0 0;
+}
+
+.frame-pick img {
+  width: 96px;
+  height: 72px;
+  border: 1px solid #dcdcd6;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  border-radius: var(--radius-sm);
+  background: #8c8c93;
+  background: var(--input);
+}
+
+@media (max-width: 480px) {
+  .frame-pick img {
+    width: 64px;
+    height: 48px;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.actions > * {
+  margin: 0 8px 8px 0;
+}
+
+.actions button {
+  align-self: auto;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.file-pick {
+  position: relative;
+  padding: 8px 14px;
+  border: 1px solid #8c8c93;
+  border: 1px solid var(--input);
+  border-radius: 6px;
+  border-radius: var(--radius);
+  background: #ffffff;
+  background: var(--popover);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.file-pick input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.hint {
+  margin: 0;
+  color: #55555e;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.thumb {
+  width: 48%;
+  margin: 0 4% 12px 0;
+}
+
+.thumb:nth-child(2n) {
+  margin-right: 0;
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+  border-radius: var(--radius);
+}
+
+.thumb form {
+  margin-top: 4px;
+}
+
+.empty {
+  color: #55555e;
+  color: var(--muted-foreground);
+}
+
+@media (min-width: 760px) {
+  .editor {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .editor-main {
+    flex: 2 1 0%;
+    min-width: 0;
+    margin-right: 24px;
+  }
+
+  .editor-side {
+    position: relative;
+    flex: 1 1 0%;
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .editor-side h2 {
+    height: 28px;
+  }
+
+  .editor-side .thumbs {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    overflow-y: auto;
+  }
+
+  .thumb {
+    width: 100%;
+    margin-right: 0;
+  }
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 100%;
+  margin: 0 0 16px;
+  overflow: hidden;
+  border: 1px solid #dcdcd6;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  border-radius: var(--radius);
+  background: #ffffff;
+  background: var(--popover);
+}
+
+.card-photo {
+  position: relative;
+  height: 0;
+  padding-top: 75%;
+  overflow: hidden;
+}
+
+.card-photo img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+}
+
+.card-body > * {
+  margin-bottom: 8px;
+}
+
+.card-body > *:last-child {
+  margin-bottom: 0;
+}
+
+.card-body p {
+  margin: 0;
+}
+
+.card form {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.card form > * {
+  margin-bottom: 0;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.byline {
+  min-width: 0;
+  overflow: hidden;
+  color: #55555e;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.like-row {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  margin-left: 12px;
+}
+
+.card .like-form {
+  margin-right: 8px;
+}
+
+.like-form button {
+  padding: 4px 10px;
+  font-size: 14px;
+}
+
+.like-total {
+  color: #55555e;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.comments {
+  height: 96px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border-top: 1px solid #dcdcd6;
+  border-top: 1px solid var(--border);
+  list-style: none;
+  font-size: 14px;
+}
+
+.comments li {
+  padding: 4px 0;
+  border-bottom: 1px solid #dcdcd6;
+  border-bottom: 1px solid var(--border);
+  word-wrap: break-word;
+}
+
+.comments .no-comments {
+  color: #696970;
+  color: var(--faint);
+  border-bottom: 0;
+}
+
+.comment-form {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.comment-form input[name="body"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-right: 8px;
+}
+
+.pager {
+  margin: 16px 0 0;
+}
+
+.pager a {
+  margin-right: 16px;
+}
+
+@media (min-width: 760px) {
+  .card {
+    width: 48%;
+    margin-right: 4%;
+  }
+
+  .card:nth-child(2n) {
+    margin-right: 0;
+  }
+}
+
+.stage .overlay {
+  z-index: 1;
+  object-fit: fill;
+}
+
+.share {
+  display: flex;
+  font-size: 14px;
+}
+
+.share a {
+  margin-right: 12px;
+}
+
+/* Wide screens: cap the photo so the stickers and buttons stay in view next to it. */
+@media (min-width: 1100px) {
+  .stage {
+    width: 560px;
+    max-width: 100%;
+    padding-top: 420px;
+  }
+}
+
+/* Signup: the field a failed try got wrong, and the line that says what to fix. */
+.hint.invalid {
+  color: #b42318;
+  color: var(--destructive);
+}
+
+input[aria-invalid="true"] {
+  border-color: #b42318;
+  border-color: var(--destructive);
+}
+
+.error-summary {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border-radius: var(--radius);
+  background: #f6e3e0;
+  background: var(--destructive-soft);
+  color: #b42318;
+  color: var(--destructive);
+}
+
+.account form .hint {
+  margin: -4px 0 12px;
+}

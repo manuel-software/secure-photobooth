@@ -1,0 +1,31 @@
+{
+  "title": "Code walkthrough",
+  "pages": [
+    "01-main",
+    "02-server",
+    "03-session",
+    "04-passwords",
+    "05-store",
+    "06-mail",
+    "07-pages",
+    "08-html",
+    "09-css",
+    "10-helpers",
+    "11-editor-routes",
+    "12-compose",
+    "13-editor-page",
+    "14-editor-fill",
+    "15-pictures",
+    "16-editor-css",
+    "17-gallery-routes",
+    "18-gallery-page",
+    "19-gallery-query",
+    "20-comment-letter",
+    "21-gallery-css",
+    "22-ajax",
+    "23-preview",
+    "24-reply",
+    "25-share",
+    "26-extras-css"
+  ]
+}

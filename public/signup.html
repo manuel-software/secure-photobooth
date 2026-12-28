@@ -1,0 +1,14 @@
+<div class="account">
+  <h1>Sign up</h1>
+  <p class="lead">A username, an email, and a password. The confirmation link arrives by email.</p>
+  {{message}}
+  <form method="post" action="/signup" autocomplete="off">
+    <label>Username <input data-testid="signup-username" name="username" value="{{username}}" autocomplete="username" aria-describedby="username-hint"{{username_invalid}}></label>
+    <p class="{{username_hint_class}}" id="username-hint">Up to 32 characters: letters, numbers and _ only. No dots, dashes or spaces.</p>
+    <label>Email <input data-testid="signup-email" name="email" value="{{email}}" autocomplete="email" aria-describedby="email-hint"{{email_invalid}}></label>
+    <p class="{{email_hint_class}}" id="email-hint">The confirmation link goes here.</p>
+    <label>Password <input data-testid="signup-password" name="password" type="password" autocomplete="new-password" aria-describedby="password-hint"{{password_invalid}}></label>
+    <p class="{{password_hint_class}}" id="password-hint">8 or more characters, including a letter and a number.</p>
+    <button data-testid="signup-submit" type="submit">Sign up</button>
+  </form>
+</div>
