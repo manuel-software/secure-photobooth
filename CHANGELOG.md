@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.2] - 2026-12-28
+
+- Docs clips re-recorded with real photos: the fake camera and the sample photo come from pictures taken with the booth, and a new wide clip shows the live camera, stickers, a GIF and a full gallery
+- `scripts/seed_gallery.py` fills a member's gallery for `make media`
+- The fake-camera file is no longer committed (it is built by `make media`)
+
 ## [1.2.1] - 2026-12-28
 
 - Editor stickers line up in two even columns, on phones too (the second column used to start wherever the first name ended)
