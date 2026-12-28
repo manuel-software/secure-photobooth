@@ -232,12 +232,18 @@ img, input, button {
   border-radius: 8px;
 }
 
+/* Two columns: every pick has the same width, so the
+   thumbnails and names line up in columns whatever the length of the name. */
 .frame-pick {
   flex-direction: row;
   align-items: center;
-  margin: 0 16px 8px 0;
+  box-sizing: border-box;
+  width: 50%;
+  margin: 0 0 8px;
+  padding-right: 8px;
   font-weight: 400;
 }
+
 
 .frame-pick input, .frame-pick img {
   margin: 0 8px 0 0;
@@ -249,6 +255,13 @@ img, input, button {
   border: 1px solid #d0d7de;
   border-radius: 4px;
   background: #8c959f;
+}
+
+@media (max-width: 480px) {
+  .frame-pick img {
+    width: 64px;
+    height: 48px;
+  }
 }
 
 .actions {

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1] - 2026-12-28
+
+- Editor stickers line up in two even columns, on phones too (the second column used to start wherever the first name ended)
+- Film strip sticker: the frame marks sit beside the sprocket holes instead of on them
+- GIFs keep the shades of the photo (a palette per snap, dithered) and show each snap for 0.4 s
+- Docs: real pictures and GIFs from the booth on the tour and the home page; the browser demo's stickers line up the same way
+
 ## [1.2.0] - 2026-12-28
 
 - Browser demo at /demo/: camera, sample photo or a picture from the device, the app's stickers, and a picture or three-snap GIF to save. The app's own compose.py and frames.py run in the page through Pyodide and Pillow; nothing is uploaded

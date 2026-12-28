@@ -49,6 +49,29 @@ class ComposeTest(unittest.TestCase):
 
         self.assertTrue(payload.startswith(b"GIF8"))
 
+    def test_a_gif_keeps_the_shades_of_a_photo(self) -> None:
+        import io
+
+        from PIL import Image
+
+        # Smooth ramps, like a wall in soft light. Three different ones, because
+        # Pillow folds identical frames into one.
+        snaps: list[bytes] = []
+
+        for shift in (0, 40, 80):
+            row = bytes(min(255, x * 255 // 639 + shift) for x in range(640))
+            ramp = Image.frombytes("L", (640, 480), row * 480).convert("RGB")
+            buffer = io.BytesIO()
+            ramp.save(buffer, format="PNG")
+            snaps.append(buffer.getvalue())
+
+        gif = Image.open(io.BytesIO(save_gif(snaps)))
+
+        self.assertEqual(getattr(gif, "n_frames", 1), 3)
+        self.assertEqual(gif.info["duration"], 400)
+        # Dithered, the ramp keeps well over the 16 bands a flat palette leaves.
+        self.assertGreater(len(gif.convert("L").getcolors(256) or []), 100)
+
     def test_a_bad_snap_is_refused(self) -> None:
         with self.assertRaises(ValueError):
             save_gif([b"not-an-image", b"not-an-image", b"not-an-image"])

@@ -5,6 +5,9 @@ from collections.abc import (
 
 from PIL import Image, UnidentifiedImageError
 
+# How long each snap shows in a GIF. Without it, browsers flick through at 0.1 s.
+GIF_FRAME_MS = 400
+
 
 def open_base(data: bytes) -> Image.Image:
     """Open image bytes with Pillow, or raise ValueError.
@@ -51,7 +54,20 @@ def save_gif(snaps: Sequence[bytes]) -> bytes:
 
     https://pillow.readthedocs.io/en-stable/handbook/image-file-formats.html#gif
     """
-    images = [open_base(snap).convert("RGBA") for snap in snaps]
+    # A GIF frame holds at most 256 colours. Each snap gets its own palette, picked
+    # from its colours (median cut), and dithering spreads the error, so skin and
+    # walls keep their shades instead of turning into flat bands.
+    # https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.quantize
+    images = [
+        open_base(snap)
+        .convert("RGB")
+        .quantize(
+            colors=256,
+            method=Image.Quantize.MEDIANCUT,
+            dither=Image.Dither.FLOYDSTEINBERG,
+        )
+        for snap in snaps
+    ]
     out = io.BytesIO()
     images[0].save(
         out,
@@ -59,6 +75,7 @@ def save_gif(snaps: Sequence[bytes]) -> bytes:
         save_all=True,
         append_images=images[1:],
         loop=0,
+        duration=GIF_FRAME_MS,
     )
 
     return out.getvalue()
