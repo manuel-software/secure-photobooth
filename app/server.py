@@ -104,6 +104,7 @@ from app.store import (
 )
 
 STATIC = {
+    "/tokens.css": "tokens.css",
     "/app.css": "app.css",
     "/shell.html": "shell.html",
     "/base.png": "base.png",
