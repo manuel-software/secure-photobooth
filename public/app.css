@@ -536,3 +536,24 @@ button:disabled {
     padding-top: 420px;
   }
 }
+
+/* Signup: the field a failed try got wrong, and the line that says what to fix. */
+.hint.invalid {
+  color: #b42318;
+}
+
+input[aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+.error-summary {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #fdecea;
+  color: #b42318;
+}
+
+.account form .hint {
+  margin: -4px 0 12px;
+}
