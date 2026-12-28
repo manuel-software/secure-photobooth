@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.3] - 2026-12-28
+
+- The app's pages use the shared design tokens: `public/tokens.css` is a copy of `@manuel-software/tokens` 0.2.0, linked before `app.css`, and `app.css` reads its colours, corners and font from the variables (status notices use the info and destructive tints)
+- Each variable line in `app.css` follows the same declaration with the plain value, so Chrome 46 keeps the look; `make tokens` (`scripts/sync_tokens.py`) copies a new tokens release and rewrites those values, and a unit test checks they match
+- The docs demo depends on `@manuel-software/tokens` ^0.2.0
+
 ## [1.2.2] - 2026-12-28
 
 - Docs clips re-recorded with real photos: the fake camera and the sample photo come from pictures taken with the booth, and a new wide clip shows the live camera, stickers, a GIF and a full gallery

@@ -4,7 +4,7 @@
 
 DOCKER ?= docker
 
-.PHONY: all up down logs db clean fclean re release-version lint test build e2e e2e-stop docs docs-serve docs-e2e media deploy-production
+.PHONY: all up down logs db clean fclean re release-version tokens lint test build e2e e2e-stop docs docs-serve docs-e2e media deploy-production
 
 # https://docs.docker.com/compose/intro/compose-application-model/
 # --build rebuilds the image. Without it, compose keeps the previous image
@@ -40,6 +40,13 @@ re: down up
 # https://keepachangelog.com/en/1.1.0/
 release-version:
 	sh scripts/check-release.sh
+
+# public/tokens.css is a copy of @manuel-software/tokens (web/package.json),
+# and app.css repeats each token value before its var() line for Chrome 46.
+# Run after a tokens upgrade, then commit public/.
+tokens:
+	cd web && npm ci
+	python3 scripts/sync_tokens.py
 
 # https://docs.astral.sh/ruff/
 # The second line fails on CSS that Firefox 41 and Chrome 46 do not support.
