@@ -7,7 +7,7 @@
       "secure by hand."
     ],
     "meta": "python \u00b7 csrf \u00b7 pbkdf2 \u00b7 pillow",
-    "image": "../docs/assets/compose.png",
+    "image": "../docs/assets/booth/neon.png",
     "position": "center"
   }
 ]

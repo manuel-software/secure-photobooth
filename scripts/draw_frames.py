@@ -33,9 +33,10 @@ def film() -> Image.Image:
         d.rectangle([x0, 0, x0 + band - 1, H], fill=(14, 14, 16, 240))
         for y in range(10, H, 34):
             d.rounded_rectangle([x0 + 12, y, x0 + band - 12, y + 18], radius=4, fill=(0, 0, 0, 0))
+    # The edge marks sit on the picture, beside the bands, so no sprocket hole hides them.
     f = font(14)
-    d.text((W - band + 8, H - 26), "24A", font=f, fill=(255, 150, 40, 255))
-    d.text((6, 8), "\u25b6 12", font=f, fill=(255, 150, 40, 255))
+    d.text((band + 8, 8), "\u25b6 12", font=f, fill=(255, 150, 40, 255))
+    d.text((W - band - 8, H - 24), "24A", font=f, fill=(255, 150, 40, 255), anchor="ra")
     return im
 
 

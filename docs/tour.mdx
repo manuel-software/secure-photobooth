@@ -3,7 +3,18 @@ title: "Tour"
 description: "Short clips and screenshots of the photo booth: signup with mail confirmation, the sticker editor, and the gallery with likes and comments."
 ---
 
-The live app needs a Python server, a database and a mail server, so it is not hosted yet. These clips are recorded from the real app by `make media`, the same Playwright setup as the end-to-end tests, on a phone-sized screen. For the camera, `scripts/photos.py` turns a few real photos into a fake webcam feed, after cropping them and rebuilding them from their pixels so no location or camera metadata is kept.
+The full app needs a Python server, a database and a mail server, so it is not hosted yet; the [browser demo](/demo/) runs its sticker code on your device. These clips are recorded from the real app by `make media`, the same Playwright setup as the end-to-end tests, on a phone-sized screen. For the camera, `scripts/photos.py` turns a few real photos into a fake webcam feed, after cropping them and rebuilding them from their pixels so no location or camera metadata is kept.
+
+## From the booth
+
+Pictures and GIFs taken with the app on a laptop webcam, as the server saved them: the instant-photo border, neon, confetti and the plain border. A GIF is three snaps, a little under half a second each.
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "16px" }}>
+  <img src="/assets/booth/polaroid.png" alt="A smiling selfie inside the instant-photo border, captioned good times" width="640" height="480" />
+  <img src="/assets/booth/neon.png" alt="The same selfie with the neon sticker: pink and cyan glow and a lightning bolt" width="640" height="480" />
+  <img src="/assets/booth/confetti.gif" alt="A three-snap GIF with confetti falling around the face" width="640" height="480" />
+  <img src="/assets/booth/border.gif" alt="A three-snap GIF in a pink border, starting with a peace sign" width="640" height="480" />
+</div>
 
 ## Sign up, confirm by mail, log in
 
