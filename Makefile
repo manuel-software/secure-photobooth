@@ -78,6 +78,7 @@ media:
 
 # The docs site (Fumadocs, docs/*.mdx) in site/, and its Playwright suite.
 docs:
+	cd web && npm ci && npm run build
 	cd website && npm ci && npm run build
 	rm -rf site && cp -r website/out site
 

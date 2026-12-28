@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.0] - 2026-12-28
+
+- Browser demo at /demo/: camera, sample photo or a picture from the device, the app's stickers, and a picture or three-snap GIF to save. The app's own compose.py and frames.py run in the page through Pyodide and Pillow; nothing is uploaded
+- The docs home links to the demo
+
 ## [1.1.1] - 2026-12-23
 
 - Docs site and link preview images read colours, fonts and radius from `@manuel-software/tokens` instead of copied values

@@ -76,6 +76,10 @@ This table is the only Python-to-PHP map, so no second copy is kept.
 
 The project rule forbids a library I did not write unless PHP's standard library can do the same job. The rule does not run the other way: a function in the language I chose does not have to be rewritten just because PHP spells it differently, so `open` stays `open` because PHP has `file_get_contents`, and `hashlib` stays because PHP has `hash`. A package such as Pillow is allowed only because GD has `imagepng` and `imagegif`; without a PHP equivalent the package would be out and the work would be written in the app. Typing helpers from `typing`, `collections.abc`, and `wsgiref.types` are not a runtime library, so they are not in this table.
 
+## Try it in the browser
+
+<https://secure-photobooth.manuel.software/demo/> runs `app/compose.py` and `app/frames.py`, unchanged, in the browser through Pyodide (CPython and Pillow as WebAssembly, about 7 MB once). Camera or sample photo, stickers, picture or GIF. Nothing is uploaded. The demo's source is `web/` (`npm run build` there).
+
 ## Run
 
 `make up` builds the app image and starts it with Mailpit. The app is at <http://localhost:8080> and the mailbox at <http://localhost:8025>. Fill `BOOTH_SECRET` in `.env` before `make up`, because compose refuses to start without it. `BOOTH_BASE_URL` defaults to `http://localhost:8080`. See [CICD.md](CICD.md).
