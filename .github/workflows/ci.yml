@@ -47,6 +47,13 @@ jobs:
       - run: echo "$HOME/.local/bin" >> $GITHUB_PATH
       - run: make build
 
+  # What `make up` builds on a fresh clone: the app image, with the locked packages.
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t secure-photobooth-app .
+
   e2e:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04  # Playwright has no Chromium build for ubuntu 26.04 yet
@@ -64,7 +71,7 @@ jobs:
 
   deploy-production:
     if: github.event_name == 'workflow_dispatch'
-    needs: [release-version, lint, test, build]
+    needs: [release-version, lint, test, build, image]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
