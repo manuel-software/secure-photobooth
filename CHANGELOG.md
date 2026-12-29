@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.5] - 2026-12-29
+
+- The browser demo's camera comes from the published `@manuel-software/capture` 0.1.0 on npm instead of a vendored copy (`web/src/vendor/` is gone); the app itself is unchanged
+
 ## [1.2.4] - 2026-12-29
 
 - `make up` works on a fresh clone again: uv.lock still named the project by its old working name, so `uv sync --frozen` in the image build stopped

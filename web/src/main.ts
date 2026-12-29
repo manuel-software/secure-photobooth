@@ -1,7 +1,7 @@
 // The browser demo: camera, sample photo or a picture from the device, the app's
 // stickers, and the app's own Python compositor (see python.ts). Nothing leaves
 // the device: there is no server here, only static files.
-import { Camera, CaptureError, cameraSupport } from "./vendor/capture";
+import { Camera, CaptureError, cameraSupport } from "@manuel-software/capture";
 import { loadBooth, type Booth } from "./python";
 
 declare const STICKERS: [string, string][]; // [key, label] from app/frames.py, put in by build.mjs
