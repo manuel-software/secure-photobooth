@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.4] - 2026-12-29
+
+- `make up` works on a fresh clone again: uv.lock still named the project by its old working name, so `uv sync --frozen` in the image build stopped
+- CI builds the app image, lint runs `uv lock --check` and refuses the old name, and `make test` / `make build` run with `--locked`
+
 ## [1.2.3] - 2026-12-28
 
 - The app's pages use the shared design tokens: `public/tokens.css` is a copy of `@manuel-software/tokens` 0.2.0, linked before `app.css`, and `app.css` reads its colours, corners and font from the variables (status notices use the info and destructive tints)

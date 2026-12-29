@@ -53,18 +53,22 @@ tokens:
 # https://caniuse.com/css-grid https://caniuse.com/flexbox-gap https://caniuse.com/mdn-css_properties_aspect-ratio
 lint:
 	uvx ruff check .
+	# uv.lock must match pyproject.toml, or the image build (uv sync --frozen) stops.
+	uv lock --check
+	# The project's old working name must not come back in a public repo.
+	@! git grep -n -i 'cam[a]gru' || { echo "old project name found" >&2; exit 1; }
 	@! grep -nE '^[[:space:]]*(display:[[:space:]]*grid|(row-|column-)?gap:|aspect-ratio:|inset:)' public/*.css || { echo "CSS newer than Firefox 41 / Chrome 46" >&2; exit 1; }
 
 # https://docs.astral.sh/uv/
 # https://docs.python.org/3.15/library/unittest.html
 test:
-	PYTHONPATH=. uv run --python 3.15.0 python -m unittest discover -s tests
+	PYTHONPATH=. uv run --locked --python 3.15.0 python -m unittest discover -s tests
 
 # https://docs.python.org/3.15/library/compileall.html
 # https://docs.basedpyright.com/latest/
 build:
-	uv run --python 3.15.0 python -m compileall -q .
-	uv run --python 3.15.0 --with basedpyright basedpyright
+	uv run --locked --python 3.15.0 python -m compileall -q .
+	uv run --locked --python 3.15.0 --with basedpyright basedpyright
 
 # https://playwright.dev/docs/intro
 e2e:
